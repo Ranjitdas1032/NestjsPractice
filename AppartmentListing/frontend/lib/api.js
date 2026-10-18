@@ -14,3 +14,12 @@ export async function getListing(searchParams) {
 
     return res.json()
 }
+
+export async function generateDigest(){
+    const res = await fetch(`${API_URL}/api/digest/latest/`)
+    if(!res.ok){
+        throw Error(`Api Error : ${res.status}`)
+    }
+
+    return res.json()
+}
