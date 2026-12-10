@@ -142,3 +142,5 @@ SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME" : timedelta(minutes=5),
     "REFRESH_TOKEN_LIFETIME" : timedelta(days=1),
 }
+
+CORS_ALLOWED_ORIGINS = ['http://localhost:3000', 'http://127.0.0.1:3000',"https://192.168.1.65:3000"]
