@@ -44,8 +44,8 @@ class RenderViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         render = serializer.save(tags=[])
-        tags= ["untagged"],
-        summary = "",
+        tags= ["untagged"]
+        summary = ""
         
 
         try:
