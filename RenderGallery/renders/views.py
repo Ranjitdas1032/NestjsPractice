@@ -10,10 +10,9 @@ from django.conf import settings
 
 
 TAG_PROMPT = '''You are a architectural visualization archivist. 
-Look at this render and return only JSON array of 4 to 8 lowercases tags 
-describing it: scene type (Exterior,Interior) , time of day , key features , 
-materials , mood . Example ["exterior", "dusk", "pool", "glass facade", 
-"modern"] 
+Look at this render and return only JSON object with exactly two keys:
+"tags" : an array of 4 to 8 lowercase tags (scene type ,time of day, key features ,materials ,mood),
+"summary" : 2-3 sentence describing the render for a client-facing gallary. 
 Return ONLY the JSON array, no other text.'''
 
 
@@ -45,7 +44,9 @@ class RenderViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         render = serializer.save(tags=[])
-        tags= ["untagged"]
+        tags= ["untagged"],
+        summary = "",
+        
 
         try:
             img = Image.open(render.image.path).convert("RGB")
@@ -59,7 +60,7 @@ class RenderViewSet(viewsets.ModelViewSet):
             client = OpenAI(api_key=settings.LLM_API_KEY, base_url="https://api.groq.com/openai/v1")
             completion = client.chat.completions.create(
                 model="qwen/qwen3.8-27b",
-                max_tokens=200,
+                max_tokens=800,
                 messages=[{
                     "role":"user","content": [
                         {"type":"text", "text":TAG_PROMPT},
@@ -74,12 +75,18 @@ class RenderViewSet(viewsets.ModelViewSet):
 
             parsed = json.loads(text)
 
-            if isinstance(parsed,list) and all(isinstance(t,str) for t in parsed):
-                tags = [t.lower().strip() for t in parsed][:10]
+            if isinstance(parsed,dict):
+                t = parsed.get("tags")
+                if isinstance(t,list) and all(isinstance(x,str) for x in t):
+                    tags = [x.lower().strip() for x in t][:10]
+                if isinstance(parsed.get("summary"),str):
+                    summary = parsed["summary"].strip()
+         
 
         except Exception as e:
             print("Vision tagged failed !", type(e).__name__,e)
 
+        render.summary = summary   
         render.tags = tags
         render.save()
 

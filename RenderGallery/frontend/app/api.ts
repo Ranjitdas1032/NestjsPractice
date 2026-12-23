@@ -12,3 +12,10 @@ export async function getRenders(params : {[key : string] : string | undefined})
     if(!res.ok) throw new Error(`API error : ${res.status}`);
     return res.json();
 }
+
+export async function getRender(id : string) : Promise<Render | null> {
+    const res = await fetch(`${API_URL}/api/renders/${id}`, {cache : "no-store"});
+    if(res.status === 404) return null;
+    if(!res.ok) throw new Error(`Api Error : ${res.status}`)
+    return res.json();
+}
