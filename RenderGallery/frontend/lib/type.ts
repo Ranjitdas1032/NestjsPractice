@@ -12,3 +12,13 @@ export interface Render{
     upload_time : string,
     update_time : string
 }
+
+export interface LoginCredentials{
+    username : string,
+    password : string
+}
+
+export interface TokenPair {
+    access : string,
+    refresh : string
+}
