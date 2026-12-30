@@ -22,6 +22,7 @@ from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView,TokenRefreshView
 from accounts.views import me
 from renders.views import RenderViewSet
+from chatbot.views import stream,messages
 
 router = DefaultRouter()
 router.register(r"api/renders",RenderViewSet,basename="render")
@@ -33,6 +34,8 @@ urlpatterns = [
     path('api/token/', TokenObtainPairView.as_view()),
     path('api/token/refresh/',TokenRefreshView.as_view()),
     path('api/me/',me),
+    path('api/chat/stream/',stream),
+    path('api/chat/messages/',messages),
     *router.urls,
 ]
 

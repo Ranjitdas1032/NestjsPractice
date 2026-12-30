@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'accounts',
     'renders',
+    "chatbot",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
